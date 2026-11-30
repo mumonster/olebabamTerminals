@@ -157,11 +157,11 @@ export default defineConfig(({ command, isPreview }) => ({
     strictPort: true,
   },
   ssr: {
-  noExternal: [
-    "tslib",
-    /^@radix-ui\//,
-  ],
-},
+    noExternal: [
+      "tslib",
+      /^@radix-ui\//,
+    ],
+  },
   resolve: { tsconfigPaths: true },
   plugins: [
     pgliteBootstrapPlugin(),
@@ -181,6 +181,7 @@ export default defineConfig(({ command, isPreview }) => ({
             // manifest + head-tag middleware). Nitro v3 defaults serverDir to
             // false, so removing this silently unwires /?install=1 on deploys.
             serverDir: "./server",
+            noExternals: true,
           }),
         ]
       : []),
