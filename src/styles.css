@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-bg: #0c0e0c;
+  --color-panel: #141816;
+  --color-panel-2: #1c221e;
+  --color-fg: #e7eee8;
+  --color-muted: #8d9a90;
+  --color-line: #2c3830;
+  --color-accent: #e2a52b;
+  --color-up: #3ecf8e;
+  --color-down: #f07167;
+
+  --radius-sm: 0.25rem;
+}
+
+@layer base {
+  html {
+    height: 100%;
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    height: 100%;
+    background: var(--color-bg);
+    color: var(--color-fg);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+[data-separator] {
+  background: var(--color-line);
+  transition: background-color 160ms ease;
+}
+
+[data-separator]:hover,
+[data-separator][data-active],
+[data-separator]:focus-visible {
+  background: var(--color-accent);
+  outline: none;
+}
+
+[cmdk-item][data-selected="true"] {
+  background: var(--color-panel-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
