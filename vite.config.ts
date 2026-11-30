@@ -156,6 +156,12 @@ export default defineConfig(({ command, isPreview }) => ({
     port: 8081,
     strictPort: true,
   },
+  ssr: {
+  noExternal: [
+    "tslib",
+    /^@radix-ui\//,
+  ],
+},
   resolve: { tsconfigPaths: true },
   plugins: [
     pgliteBootstrapPlugin(),
